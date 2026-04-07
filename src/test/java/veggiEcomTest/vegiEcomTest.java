@@ -2,37 +2,41 @@ package veggiEcomTest;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.Test;
+import org.testng.annotations.*;
 
 import veggiEcomPages.selectVeggiPage;
+import veggiEcomPages.CartPage;
 
 public class vegiEcomTest {
-	
-	 @Test
-	    public void testAddToCart() throws InterruptedException {
 
-	        WebDriver driver = new ChromeDriver();
-	        driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
-	        driver.manage().window().maximize();
+    WebDriver driver;
+    selectVeggiPage veggi;
+    CartPage cart;
 
-	        selectVeggiPage page = new selectVeggiPage(driver);
+    @BeforeClass
+    public void setup() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://rahulshettyacademy.com/seleniumPractise/#/");
 
-	        // Single product
-	        page.addProduct("Brocolli");
+        veggi = new selectVeggiPage(driver);
+        cart = new CartPage(driver);
+    }
 
-	        // Multiple products
-	        String[] items = {"Cucumber", "Beetroot"};
-	        page.addMultipleProducts(items);
-	        Thread.sleep(2000);
+    @Test(priority = 1)
+    public void selectProductsTest() {
+        veggi.addProduct("Brocolli");
+        veggi.addProduct("Cucumber");
+    }
 
-	        // Search + add
-	        page.searchProduct("Tomato");
-	        Thread.sleep(2000);
-	        page.addProduct("Tomato");
+    @Test(priority = 2)
+    public void cartFlowTest() {
+        cart.openCart();
+        cart.clickProceedToCheckout();
+    }
 
-	        Thread.sleep(3000);
-	        driver.quit();
-	    }
-	}
-
-
+    @AfterClass
+    public void tearDown() {
+        driver.quit();
+    }
+}

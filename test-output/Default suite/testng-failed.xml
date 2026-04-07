@@ -5,7 +5,8 @@
     <classes>
       <class name="veggiEcomTest.vegiEcomTest">
         <methods>
-          <include name="testAddToCart"/>
+          <include name="cartFlowTest"/>
+          <include name="addProductsTest"/>
         </methods>
       </class> <!-- veggiEcomTest.vegiEcomTest -->
     </classes>
